@@ -1,0 +1,7 @@
+node_modules/
+.wrangler/
+.dev.vars
+*.key.json
+.dev.public.jwk.json
+.secrets/
+*.private.jwk.json

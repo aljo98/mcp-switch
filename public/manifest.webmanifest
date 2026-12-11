@@ -1,0 +1,14 @@
+{
+  "name": "MCP Kill Switch",
+  "short_name": "Kill Switch",
+  "description": "Approve and instantly lock MCP servers",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#10131a",
+  "theme_color": "#10131a",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }],
+  "shortcuts": [
+    { "name": "Lock all", "short_name": "Lock", "url": "/?action=lock-all" }
+  ]
+}

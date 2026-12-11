@@ -1,0 +1,36 @@
+{
+  // MCP Kill Switch. Local: npm run dev (RP_ID=localhost). Production: npm run deploy
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "mcp-switch",
+  "main": "src/index.ts",
+  "assets": { "directory": "./public" },
+  "compatibility_date": "2026-09-01",
+  "durable_objects": {
+    "bindings": [{ "name": "SWITCH", "class_name": "SwitchDO" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["SwitchDO"] }],
+  "vars": {
+    "RP_ID": "localhost",
+    "ORIGIN": "http://localhost:8787",
+    "RP_NAME": "MCP Kill Switch",
+    "LEASE_TTL_S": "300"
+  },
+  "env": {
+    "production": {
+      "name": "mcp-switch",
+      "assets": { "directory": "./public" },
+      // BEFORE deploying, replace example.com with a domain on your Cloudflare account (e.g. switch.yourdomain.com).
+      // The passkey RP_ID is bound to this domain: do not change it afterwards.
+      "routes": [{ "pattern": "switch.example.com", "custom_domain": true }],
+      "durable_objects": {
+        "bindings": [{ "name": "SWITCH", "class_name": "SwitchDO" }]
+      },
+      "vars": {
+        "RP_ID": "switch.example.com",
+        "ORIGIN": "https://switch.example.com",
+        "RP_NAME": "MCP Kill Switch",
+        "LEASE_TTL_S": "300"
+      }
+    }
+  }
+}

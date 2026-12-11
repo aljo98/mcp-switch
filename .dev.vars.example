@@ -1,0 +1,7 @@
+# Copy to .dev.vars (local development; git-ignored). Production: wrangler secret put <NAME> --env production
+# `node scripts/init-dev.mjs` generates a working .dev.vars for you.
+ENROLL_TOKEN=something-long-and-random
+LEASE_PRIVATE_JWK={"kty":"EC","crv":"P-256",...}   # npm run keygen
+# optional:
+PANIC_TOKEN=long-random-string-that-can-only-lock
+NTFY_URL=https://ntfy.sh/your-secret-topic

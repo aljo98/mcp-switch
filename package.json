@@ -1,0 +1,31 @@
+{
+  "name": "mcp-switch",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Remote kill switch for MCP servers: Cloudflare Worker + Durable Object, passkey (WebAuthn) owner login, signed short-lived lease tokens.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "wrangler dev --local --port 8787",
+    "deploy": "wrangler deploy --env production",
+    "keygen": "node scripts/gen-lease-key.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "node test/e2e.mjs",
+    "test:integration": "node test/integration.mjs",
+    "sync-client": "node scripts/sync-client.mjs"
+  },
+  "dependencies": {
+    "@simplewebauthn/server": "^13.1.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261006.1",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0",
+    "zod": "^4.6.7"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true,
+    "workerd@1.20261006.1": true
+  }
+}
